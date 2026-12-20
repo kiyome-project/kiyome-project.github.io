@@ -22,7 +22,6 @@
         {{ range site.Params.projects }}{{ if ne .name $p.name }}
         <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="{{ (site.GetPage .name).RelPermalink }}">{{ .name }}</a></li>
         {{ end }}{{ end }}
-        {{ if $p.repoPublic }}<li><a class="btn btn-outline btn-sm font-normal border-ink text-ink hover:border-shu hover:bg-shu hover:text-washi" href="{{ $p.repo }}">Source</a></li>{{ end }}
       {{ else }}
         <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="#projects">Projects</a></li>
         <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="#clean-room">Clean room</a></li>
@@ -30,6 +29,8 @@
         <li><a class="btn btn-ghost btn-sm font-normal" href="{{ (site.GetPage .name).RelPermalink }}">{{ .name }}</a></li>
         {{ end }}
       {{ end }}
+      <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="{{ site.Params.org }}">GitHub</a></li>
+      {{ with $p }}{{ if .repoPublic }}<li><a class="btn btn-outline btn-sm font-normal border-ink text-ink hover:border-shu hover:bg-shu hover:text-washi" href="{{ .repo }}">Source</a></li>{{ end }}{{ end }}
     </ul>
   </nav>
 </header>

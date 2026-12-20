@@ -19,7 +19,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
   status = "Phase 0: foundations"
   repo = "https://github.com/kiyome-project/ronin"
   spec = "https://github.com/kiyome-project/ronin/tree/main/docs/spec"
-  repoPublic = false
+  repoPublic = true
 
 [[params.projects]]
   name = "unsu"
