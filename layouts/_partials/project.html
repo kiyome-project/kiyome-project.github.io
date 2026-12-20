@@ -1,0 +1,9 @@
+{{/* Returns the [[params.projects]] entry for the current page (front matter `project`), or nil on the home page. */}}
+{{- $found := "" -}}
+{{- with .Params.project -}}
+  {{- $name := . -}}
+  {{- range site.Params.projects -}}
+    {{- if eq .name $name }}{{ $found = . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $found -}}

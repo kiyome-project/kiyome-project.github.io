@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@source "hugo_stats.json";
+
+@plugin "daisyui" {
+  themes: ronin --default;
+}
+
+/* Sumi: ink on washi paper, one vermilion for the ensō, the seal and every action. Flat colours, no gradients. */
+@plugin "daisyui/theme" {
+  name: "ronin";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #fbfaf5;
+  --color-base-200: #f3f3f2;
+  --color-base-300: #dcdddd;
+  --color-base-content: #2b2b2b;
+  --color-primary: #c73e3a;
+  --color-primary-content: #fbfaf5;
+  --color-secondary: #2b2b2b;
+  --color-secondary-content: #fbfaf5;
+  --color-accent: #c73e3a;
+  --color-accent-content: #fbfaf5;
+  --color-neutral: #2b2b2b;
+  --color-neutral-content: #fbfaf5;
+  --color-info: #2b2b2b;
+  --color-info-content: #fbfaf5;
+  --color-success: #2b2b2b;
+  --color-success-content: #fbfaf5;
+  --color-warning: #c73e3a;
+  --color-warning-content: #fbfaf5;
+  --color-error: #c73e3a;
+  --color-error-content: #fbfaf5;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --color-ink: #2b2b2b;
+  --color-sumi: #595857;
+  --color-shu: #c73e3a;
+  --color-washi: #fbfaf5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-shu);
+    color: var(--color-washi);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-shu);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- The ensō: the one orchestrated moment ---------- */
+
+.enso-stroke {
+  stroke-dasharray: 455 503;
+  stroke-dashoffset: 455;
+  animation: brush 2.2s cubic-bezier(0.65, 0, 0.25, 1) 0.2s forwards;
+}
+
+@keyframes brush { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .enso-stroke { animation: none; stroke-dashoffset: 0; }
+}
+
+.tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.35em;
+}
+
+/* ---------- Typography ---------- */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+.prose-ronin p + p {
+  margin-top: 1em;
+}
+
+.mockup-code {
+  font-family: var(--font-mono);
+}
+
+/* ---------- The seal ---------- */
+
+.hanko {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0.35rem 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.15;
+  color: var(--color-washi);
+  background: var(--color-shu);
+  border-radius: 3px;
+}

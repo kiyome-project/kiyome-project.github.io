@@ -1,0 +1,33 @@
+{{- $p := partial "project.html" . -}}
+<header class="absolute inset-x-0 top-0 z-40">
+  <nav class="navbar mx-auto max-w-6xl gap-2 px-6 py-5" aria-label="Main">
+    <div class="flex flex-1 items-center gap-3 min-w-0">
+      <a href="{{ site.Home.RelPermalink }}" class="flex items-center gap-3 text-ink" aria-label="kiyome home">
+        {{ partial "marks/kiyome.html" (dict "class" "size-8") }}
+        <span class="display text-xl tracking-wide">kiyome</span>
+      </a>
+      {{ with $p }}
+      <span class="text-sumi" aria-hidden="true">/</span>
+      <a href="{{ (site.GetPage .name).RelPermalink }}" class="display text-xl tracking-wide text-ink" aria-current="page">{{ .name }}</a>
+      {{ end }}
+    </div>
+    <ul class="flex items-center gap-1 text-sm text-sumi">
+      {{ if $p }}
+        {{ if eq $p.name "ronin" }}
+        <li class="hidden md:block"><a class="btn btn-ghost btn-sm font-normal" href="#vows">Principles</a></li>
+        <li class="hidden md:block"><a class="btn btn-ghost btn-sm font-normal" href="#path">Roadmap</a></li>
+        {{ end }}
+        {{ range site.Params.projects }}{{ if ne .name $p.name }}
+        <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="{{ (site.GetPage .name).RelPermalink }}">{{ .name }}</a></li>
+        {{ end }}{{ end }}
+        {{ if $p.repoPublic }}<li><a class="btn btn-outline btn-sm font-normal border-ink text-ink hover:border-shu hover:bg-shu hover:text-washi" href="{{ $p.repo }}">Source</a></li>{{ end }}
+      {{ else }}
+        <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="#projects">Projects</a></li>
+        <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="#clean-room">Clean room</a></li>
+        {{ range site.Params.projects }}
+        <li><a class="btn btn-ghost btn-sm font-normal" href="{{ (site.GetPage .name).RelPermalink }}">{{ .name }}</a></li>
+        {{ end }}
+      {{ end }}
+    </ul>
+  </nav>
+</header>

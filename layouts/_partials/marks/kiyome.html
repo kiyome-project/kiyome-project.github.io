@@ -1,0 +1,7 @@
+{{/* The kiyome mark (Sanzui 氵): two ink strokes, one shu stroke. Geometry from origin/kiyome-mark.svg. Ink follows currentColor. */}}
+<svg viewBox="0 0 100 100" class="{{ .class }}" {{ with .label }}role="img" aria-label="{{ . }}"{{ else }}aria-hidden="true"{{ end }}>
+  <g fill="none" stroke-width="11" stroke-linecap="round">
+    <path d="M47 18 L61 30 M41 42 L57 54" stroke="currentColor"/>
+    <path d="M39 86 L61 62" stroke="var(--color-shu)"/>
+  </g>
+</svg>

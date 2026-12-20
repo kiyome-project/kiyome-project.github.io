@@ -1,0 +1,25 @@
+- kanji: "互"
+  reading: "go"
+  meaning: "mutual"
+  title: "It speaks Nomad"
+  body: >-
+    Point the tools you already run at ronin and change nothing: the Go api SDK,
+    the nomad CLI, the Terraform provider, nomad-pack, the autoscaler. Go clients
+    register with ronin servers and ronin clients with Go servers, so a fleet
+    moves over one node at a time.
+- kanji: "鋼"
+  reading: "hagane"
+  meaning: "steel"
+  title: "Steel, not garbage"
+  body: >-
+    Rust gives memory safety and latency without collector pauses. The targets:
+    server memory at 60 % of Go Nomad for the same state, a client agent that
+    idles under 40 MiB, and no unsafe code outside one crate of OS bindings.
+- kanji: "試"
+  reading: "kokoromi"
+  meaning: "trial"
+  title: "Every line is tested"
+  body: >-
+    Each crate holds at least 90 % line and 80 % branch coverage, enforced on
+    every pull request. Critical crates face mutation testing, and every
+    requirement in the spec is traced to the test that proves it.

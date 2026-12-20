@@ -1,0 +1,42 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Project site for kiyome and its clean-room projects ronin (Nomad, Rust) and unsu (Consul), built with Hugo, Tailwind CSS 4 and daisyUI 5. Deployed to GitHub Pages on every push to `main` via `.github/workflows/pages.yml`; pull requests run the same build without deploying. That PR build is the only check Renovate (`renovate.json`) waits for before automerging minor and patch updates 3 days after release, so keep it able to fail on a broken build.
+
+## Commands
+
+```sh
+npm ci            # installs the Tailwind CLI and daisyUI that Hugo calls
+npm run dev       # hugo server → http://localhost:1313/web/ (note the subpath from baseURL)
+npm run build     # hugo --minify into public/
+```
+
+- Hugo's Tailwind step needs **Node 22** (it passes `--permission`, which Node 20 rejects with `bad option: --permission`). CI uses Node 22. With an older local Node, run through npx: `npx -y -p node@22 -c 'hugo server'`.
+- There are no tests or linters. A successful `hugo` build plus a look in the browser is the check.
+
+## How the CSS pipeline works
+
+- `layouts/_partials/css.html` runs `assets/css/main.css` through `css.TailwindCSS` inside `templates.Defer`, so CSS is built after all pages render.
+- Tailwind finds class names through `hugo_stats.json` (`[build.buildStats]` in `hugo.toml`, `@source "hugo_stats.json"` in `main.css`). A class used only in a template is picked up automatically; the cachebuster in `hugo.toml` rebuilds CSS when the stats change.
+- `main.css` holds the daisyUI theme `ronin`, custom colour tokens in `@theme`, and a few hand-written classes (`.display`, `.tategaki`, `.hanko`, `.enso-stroke`).
+
+## Structure
+
+- `layouts/baseof.html` wraps three pages: `layouts/home.html` (kiyome, `/`), `layouts/ronin/section.html` (`/ronin/`) and `layouts/unsu/section.html` (`/unsu/`). Each project page is a section with `project: "<name>"` in `content/<name>/_index.md`.
+- Partials: `nav`, `footer`, `css`, `enso` (animated ronin hero), `project` (returns the current page's `[[params.projects]]` entry, or nothing on home), `marks/{kiyome,ronin,unsu}`.
+- `hugo.toml` `[[params.projects]]` drives nav, footer, project cards, favicons and page titles. Per project: `status` is the hero label, `repoPublic` toggles source/spec links and CTAs (false until that repository is public).
+- ronin content lives in `data/ronin/vows.yaml` (the three principles) and `data/ronin/path.yaml` (roadmap phases; `current: true` marks the active one), not in `content/`.
+- The site is served under `/web/`, so asset links go through `relURL`.
+- Logo sources are in `origin/`; copies used by the site are in `static/img/<project>/`.
+
+## Design rules ("Sumi")
+
+- Palette: washi `#fbfaf5` background, ink `#2b2b2b` text, sumi `#595857` secondary text, shu `#c73e3a` for the ensō, the accent stroke of the kiyome and unsu marks, the seal, the current phase and buttons. Tailwind tokens: `ink`, `sumi`, `shu`, `washi`; daisyUI `primary` is shu.
+- Flat colours only: no gradients, blur, glow, grain or noise overlays. Classic Japanese colours; keep it plain.
+- The ensō logo must stay as it is. Its geometry (circle `r=80`, `stroke-dasharray="455 48"`, `rotate(-62 100 100)` in a 200×200 viewBox, from `origin/ronin-mark.svg`) is inlined in nav, footer, the roadmap marker and `_partials/enso.html`; keep them in sync.
+- The kiyome mark (Sanzui) and the unsu mark (Kasumi) are three round-capped strokes, two in `currentColor`, one in shu. Geometry from `origin/kiyome-mark.svg` and `origin/unsu-mark.svg`; keep `_partials/marks/` in sync with them.
+- Motion: only the ensō brush-draw on load of the ronin page, disabled under `prefers-reduced-motion`.
+- Contrast: on washi, `text-base-content` below about `/85` opacity fails 4.5:1. Use `text-sumi` for secondary text instead of lower opacities.
+- Grid columns that hold code or long words need `grid-cols-1` / `min-w-0` so they can shrink on phones.
+- Site copy is English.

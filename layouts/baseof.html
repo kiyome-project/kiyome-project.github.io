@@ -1,0 +1,31 @@
+{{- $p := partial "project.html" . -}}
+{{- $name := .Params.project | default "kiyome" -}}
+{{- $title := "kiyome — clean-room infrastructure" -}}
+{{- $desc := site.Params.description -}}
+{{- with $p }}{{ $title = printf "%s — %s" .name (strings.TrimSuffix "." (lower .tagline)) }}{{ $desc = .summary }}{{ end -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" data-theme="ronin">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <meta name="theme-color" content="#fbfaf5">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <link rel="icon" href="{{ printf "img/%s/%s-app-icon.svg" $name $name | relURL }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ printf "img/%s/%s-app-icon.png" $name $name | relURL }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+  {{ partial "css.html" . }}
+</head>
+<body class="bg-base-100 text-base-content min-h-screen">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] btn btn-primary btn-sm">Skip to content</a>
+  {{ partial "nav.html" . }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

@@ -1,0 +1,19 @@
+- phase: 0
+  name: "Foundations"
+  current: true
+  body: "Clean-room process signed off, workspace, pinned Podman dev image, quality gates live from day one, spikes ending in ADRs."
+- phase: 1
+  name: "Single-region control plane"
+  body: "Jobspec, state store, openraft cluster, schedulers, the HTTP API for jobs, evals, allocs and nodes, the core CLI, snapshots."
+- phase: 2
+  name: "Linux client and mixed clusters"
+  body: "Client agent with exec, raw_exec and docker, bridge networking, host volumes. Go and Rust nodes share one cluster."
+- phase: 3
+  name: "UI, ACL, variables, identity"
+  body: "Full ACL with OIDC and JWT, workload identity, variables, templates, the event stream and the server-rendered web UI."
+- phase: 4
+  name: "Ecosystem"
+  body: "Consul, Vault, CSI, CNI, external plugins, federation. Terraform, nomad-pack and autoscaler suites green."
+- phase: 5
+  name: "Hardening and 1.0"
+  body: "Performance targets met, chaos and fuzzing campaigns, an external security audit, packaging, macOS and Windows clients."

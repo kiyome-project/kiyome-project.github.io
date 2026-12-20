@@ -1,0 +1,54 @@
+baseURL = "https://kiyome-project.github.io/web/"
+locale = "en"
+title = "kiyome"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+
+[params]
+  description = "kiyome builds clean-room, Apache-2.0 reimplementations of HashiCorp's infrastructure tools: ronin for Nomad, unsu for Consul."
+  org = "https://github.com/kiyome-project"
+
+# One entry per project. Order here is the order on the home page.
+# repoPublic toggles every source/spec link and CTA for that project (false until the repository is public).
+[[params.projects]]
+  name = "ronin"
+  kanji = "浪人"
+  kana = "ろうにん"
+  replaces = "Nomad"
+  tagline = "The masterless orchestrator."
+  summary = "A clean-room reimplementation of the Nomad workload orchestrator, written in Rust. It speaks Nomad where it counts: the HTTP API, jobspecs, the CLI and the wire between clients and servers."
+  status = "Phase 0: foundations"
+  repo = "https://github.com/kiyome-project/ronin"
+  spec = "https://github.com/kiyome-project/ronin/tree/main/docs/spec"
+  repoPublic = false
+
+[[params.projects]]
+  name = "unsu"
+  kanji = "雲手"
+  kana = "うんす"
+  replaces = "Consul"
+  tagline = "Cloud hands for your services."
+  summary = "A clean-room reimplementation of Consul: service discovery, health checking, key/value configuration and the service mesh."
+  status = "Planning"
+  repo = "https://github.com/kiyome-project/unsu"
+  spec = ""
+  repoPublic = false
+
+[build]
+  [build.buildStats]
+    enable = true
+  [[build.cachebusters]]
+    source = "assets/notwatching/hugo_stats\\.json"
+    target = "css"
+
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    disableWatch = true
+    source = "hugo_stats.json"
+    target = "assets/notwatching/hugo_stats.json"
+
+[security]
+  [security.exec]
+    allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']

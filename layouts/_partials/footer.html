@@ -1,0 +1,30 @@
+{{- $p := partial "project.html" . -}}
+<footer class="border-t border-base-300 bg-base-200">
+  <div class="footer mx-auto max-w-6xl px-6 py-12 text-sm text-sumi sm:footer-horizontal">
+    <aside class="max-w-md">
+      <div class="flex items-center gap-3 text-ink">
+        {{ partial "marks/kiyome.html" (dict "class" "size-7") }}
+        <span class="display text-lg">kiyome</span>
+      </div>
+      <p>Apache-2.0. kiyome and its projects are independent and are not affiliated with or endorsed by HashiCorp or IBM. “Nomad” and “Consul” are trademarks of HashiCorp, used here only to describe compatibility.</p>
+    </aside>
+    <nav aria-label="Projects">
+      <h2 class="footer-title text-ink normal-case tracking-normal font-normal">Projects</h2>
+      {{ range site.Params.projects }}
+      <a class="link link-hover flex items-center gap-2" href="{{ (site.GetPage .name).RelPermalink }}">
+        {{ partial (printf "marks/%s.html" .name) (dict "class" "size-4 text-ink") }}
+        <span>{{ .name }}, for {{ .replaces }}</span>
+      </a>
+      {{ end }}
+    </nav>
+    {{ with $p }}{{ if .repoPublic }}
+    <nav aria-label="{{ .name }} project">
+      <h2 class="footer-title text-ink normal-case tracking-normal font-normal">{{ .name }}</h2>
+      <a class="link link-hover" href="{{ .repo }}">Source code</a>
+      {{ with .spec }}<a class="link link-hover" href="{{ . }}">Specification</a>{{ end }}
+      <a class="link link-hover" href="{{ .repo }}/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a class="link link-hover" href="{{ .repo }}/blob/main/SECURITY.md">Security</a>
+    </nav>
+    {{ end }}{{ end }}
+  </div>
+</footer>

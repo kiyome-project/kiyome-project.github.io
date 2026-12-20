@@ -1,0 +1,4 @@
+{{/* The ronin ensō as a static mark (nav, cards, footer). Geometry from origin/ronin-mark.svg. The animated hero version is _partials/enso.html. */}}
+<svg viewBox="0 0 200 200" class="{{ .class }}" {{ with .label }}role="img" aria-label="{{ . }}"{{ else }}aria-hidden="true"{{ end }}>
+  <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="{{ .weight | default 14 }}" stroke-dasharray="455 48" transform="rotate(-62 100 100)"/>
+</svg>

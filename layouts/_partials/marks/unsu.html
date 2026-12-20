@@ -1,0 +1,7 @@
+{{/* The unsu mark (Kasumi, mist bands): two ink strokes, one shu stroke. Geometry from origin/unsu-mark.svg. Ink follows currentColor. */}}
+<svg viewBox="0 0 100 100" class="{{ .class }}" {{ with .label }}role="img" aria-label="{{ . }}"{{ else }}aria-hidden="true"{{ end }}>
+  <g fill="none" stroke-width="11" stroke-linecap="round">
+    <path d="M32 32 H70 M38 68 H80" stroke="currentColor"/>
+    <path d="M20 50 H60" stroke="var(--color-shu)"/>
+  </g>
+</svg>

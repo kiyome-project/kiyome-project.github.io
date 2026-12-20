@@ -1,0 +1,117 @@
+{{ define "main" }}
+
+{{/* ---------- Hero ---------- */}}
+<section class="min-h-[100svh] flex items-center">
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 pt-28 pb-20 md:grid-cols-[1.15fr_1fr]">
+    <div class="order-2 md:order-1">
+      <p class="mb-7 text-sm text-sumi">Clean-room infrastructure</p>
+      <h1 class="display text-5xl sm:text-6xl lg:text-7xl text-ink">Owned by no vendor.</h1>
+      <p class="mt-8 max-w-[34rem] text-lg text-base-content/85">
+        kiyome rebuilds HashiCorp’s infrastructure tools from their observable behaviour alone,
+        under the Apache licence. The tools you already run keep working; only the server changes.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="#projects" class="btn btn-primary">See the projects</a>
+        <a href="#clean-room" class="btn btn-outline border-ink text-ink font-normal hover:bg-ink hover:text-washi">How the clean room works</a>
+      </div>
+    </div>
+
+    <div class="order-1 md:order-2 flex items-center justify-center gap-8 md:gap-10">
+      {{ partial "marks/kiyome.html" (dict "class" "w-56 sm:w-72 lg:w-[21rem] text-ink" "label" "The kiyome mark") }}
+      <div class="flex flex-col items-center gap-6">
+        <p class="tategaki display text-3xl sm:text-4xl text-ink" lang="ja">
+          清め<span class="block mt-6 text-base text-sumi tracking-[0.5em]" style="font-family: var(--font-sans)">きよめ</span>
+        </p>
+        <span class="hanko" lang="ja" aria-hidden="true">清</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ---------- The meaning ---------- */}}
+<section class="mx-auto max-w-6xl px-6">
+  <blockquote class="border-y border-ink py-16 sm:py-20">
+    <p class="display max-w-4xl text-2xl sm:text-3xl leading-snug text-ink">
+      Kiyome is purification: what enters the shrine is washed first.
+      Nothing of the original source enters a kiyome project; only what anyone can observe from the outside.
+    </p>
+  </blockquote>
+</section>
+
+{{/* ---------- Projects ---------- */}}
+<section id="projects" class="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-24">
+  <span class="tategaki display absolute right-6 top-24 hidden text-sm text-sumi lg:block" aria-hidden="true" lang="ja">道具</span>
+  <h2 class="display text-4xl sm:text-5xl text-ink">The projects</h2>
+  <p class="mt-4 max-w-xl text-sumi">One project per tool. Each one speaks the protocol of the tool it replaces, so clients, SDKs and providers stay as they are.</p>
+
+  <div class="mt-16 grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:pr-12">
+    {{ range site.Params.projects }}
+    {{ $page := site.GetPage .name }}
+    <article class="border-t border-ink pt-8 pb-14">
+      <div class="flex items-start justify-between gap-6">
+        {{ partial (printf "marks/%s.html" .name) (dict "class" "size-20 text-ink" "weight" 12) }}
+        <p class="tategaki display text-xl text-sumi" lang="ja" aria-hidden="true">{{ .kanji }}</p>
+      </div>
+      <p class="mt-6 text-sm text-sumi">for {{ .replaces }} · {{ .status }}</p>
+      <h3 class="display mt-1 text-3xl text-ink">{{ .name }}</h3>
+      <p class="display mt-1 text-xl text-ink">{{ .tagline }}</p>
+      <p class="mt-4 max-w-[30rem] text-base-content/85">{{ .summary }}</p>
+      <a class="btn btn-outline btn-sm mt-8 border-ink text-ink font-normal hover:border-shu hover:bg-shu hover:text-washi" href="{{ $page.RelPermalink }}">Visit {{ .name }}</a>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+{{/* ---------- Why ---------- */}}
+<section class="border-y border-base-300 bg-base-200 py-24">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 md:grid-cols-[1fr_1.4fr]">
+    <h2 class="display text-4xl sm:text-5xl text-ink">Why kiyome exists</h2>
+    <div class="prose-ronin max-w-[38rem] text-base-content/85">
+      <p>Nomad and Consul moved from an open source licence to the Business Source License. Teams that built their platforms on them now depend on terms one vendor can change.</p>
+      <p>kiyome offers a way out that does not mean starting over: the same ports, the same configuration, the same APIs, under Apache-2.0 and owned by no one company.</p>
+    </div>
+  </div>
+</section>
+
+{{/* ---------- Clean room ---------- */}}
+<section id="clean-room" class="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-24">
+  <span class="tategaki display absolute right-6 top-24 hidden text-sm text-sumi lg:block" aria-hidden="true" lang="ja">清浄</span>
+  <h2 class="display text-4xl sm:text-5xl text-ink">Built with clean hands</h2>
+  <p class="mt-4 max-w-xl text-sumi">The same process for every project, reviewed and signed off before the first line of compatible code.</p>
+
+  <ol class="mt-16 grid grid-cols-1 gap-x-10 md:grid-cols-3 lg:pr-12">
+    <li class="border-t border-ink pt-6 pb-12">
+      <p class="display text-6xl leading-none text-shu" lang="ja" aria-hidden="true">観</p>
+      <h3 class="display mt-6 text-2xl text-ink">Observe</h3>
+      <p class="mt-3 text-base-content/85">A protocol team writes down observable behaviour from the public documentation and from the release binary, run as a black box. The original source is never read.</p>
+    </li>
+    <li class="border-t border-ink pt-6 pb-12">
+      <p class="display text-6xl leading-none text-shu" lang="ja" aria-hidden="true">記</p>
+      <h3 class="display mt-6 text-2xl text-ink">Specify</h3>
+      <p class="mt-3 text-base-content/85">What they find becomes a written specification. It is the only thing that crosses from the protocol team to the implementers.</p>
+    </li>
+    <li class="border-t border-ink pt-6 pb-12">
+      <p class="display text-6xl leading-none text-shu" lang="ja" aria-hidden="true">築</p>
+      <h3 class="display mt-6 text-2xl text-ink">Build</h3>
+      <p class="mt-3 text-base-content/85">The implementation team builds only from those documents, and every requirement in the specification is traced to the test that proves it.</p>
+    </li>
+  </ol>
+</section>
+
+{{/* ---------- Family ---------- */}}
+<section class="mx-auto max-w-6xl px-6 pb-32">
+  <div class="grid gap-12 border-t border-ink pt-20 md:grid-cols-[1fr_1.4fr]">
+    <h2 class="display text-4xl text-ink">One family, one hand</h2>
+    <div class="max-w-[38rem]">
+      <ul class="grid grid-cols-3 gap-6" aria-label="Project marks">
+        <li class="flex flex-col items-center gap-3 text-ink">{{ partial "marks/kiyome.html" (dict "class" "size-16") }}<span class="text-sm text-sumi">kiyome</span></li>
+        {{ range site.Params.projects }}
+        <li class="flex flex-col items-center gap-3 text-ink">{{ partial (printf "marks/%s.html" .name) (dict "class" "size-16" "weight" 12) }}<span class="text-sm text-sumi">{{ .name }}</span></li>
+        {{ end }}
+      </ul>
+      <p class="mt-10 text-base-content/85">Every mark is a few brush strokes of ink, with shu, the vermilion of a seal, as the one accent. The names come from Japan: purification for the whole, a masterless samurai for the orchestrator, cloud hands for the service network.</p>
+    </div>
+  </div>
+</section>
+
+{{ end }}
