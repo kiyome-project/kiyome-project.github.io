@@ -20,7 +20,7 @@ npm run build     # hugo --minify into public/
 - `layouts/_partials/css.html` runs `assets/css/main.css` through `css.TailwindCSS` inside `templates.Defer`, so CSS is built after all pages render.
 - Tailwind finds class names through `hugo_stats.json` (`[build.buildStats]` in `hugo.toml`, `@source "hugo_stats.json"` in `main.css`). A class used only in a template is picked up automatically; the cachebuster in `hugo.toml` rebuilds CSS when the stats change.
 - `main.css` holds the daisyUI themes `ronin` (light, default) and `ronin-dark` (follows `prefers-color-scheme`, no toggle), custom colour tokens in `@theme` with their dark values in a `prefers-color-scheme: dark` block, and a few hand-written classes (`.display`, `.tategaki`, `.hanko`, `.enso-stroke`). `<html>` must not carry `data-theme`, or the dark theme never applies.
-- From 1024px the root font size is 18px (`html { font-size: 112.5% }`); since everything is in rem this scales type, spacing and the `max-w-6xl` page width together. Breakpoints are unaffected.
+- The root font size is 18px, 20px from 1024px (`html { font-size }` in `main.css`); since everything is in rem this scales type, spacing and the `max-w-6xl` page width together. Breakpoints are unaffected. Hero `h1`s step `text-4xl sm:text-5xl lg:text-6xl xl:text-7xl` so the longest tagline word ("orchestrator.") fits its column; check that after changing either.
 
 ## Structure
 

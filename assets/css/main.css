@@ -100,13 +100,14 @@
 }
 
 @layer base {
+  /* Everything is sized in rem, so the root size scales type, spacing and the max-w-6xl page width together: 18px, 20px from 1024px. */
   html {
     scroll-behavior: smooth;
+    font-size: 112.5%;
   }
-  /* Everything is sized in rem, so this scales type, spacing and the max-w-6xl page width together on large screens. */
   @media (min-width: 64rem) {
     html {
-      font-size: 112.5%;
+      font-size: 125%;
     }
   }
   body {
