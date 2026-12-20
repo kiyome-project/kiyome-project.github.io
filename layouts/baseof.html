@@ -13,6 +13,9 @@
   <meta name="theme-color" content="#fbfaf5">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ printf "img/%s/%s-app-icon.png" $name $name | absURL }}">
   <link rel="icon" href="{{ printf "img/%s/%s-app-icon.svg" $name $name | relURL }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ printf "img/%s/%s-app-icon.png" $name $name | relURL }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
