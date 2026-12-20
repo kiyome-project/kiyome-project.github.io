@@ -100,6 +100,12 @@
   html {
     scroll-behavior: smooth;
   }
+  /* Everything is sized in rem, so this scales type, spacing and the max-w-6xl page width together on large screens. */
+  @media (min-width: 64rem) {
+    html {
+      font-size: 112.5%;
+    }
+  }
   body {
     font-family: var(--font-sans);
     line-height: 1.7;
