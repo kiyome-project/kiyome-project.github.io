@@ -3,7 +3,7 @@
 
 {{/* ---------- Hero ---------- */}}
 <section class="min-h-[100svh] flex items-center">
-  <div class="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 pt-28 pb-20 md:grid-cols-[1.15fr_1fr]">
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 pt-28 pb-20 grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
     <div class="order-2 md:order-1">
       <p class="mb-7 text-sm text-sumi">{{ $p.status }}</p>
       <h1 class="display text-5xl sm:text-6xl lg:text-7xl text-ink">{{ $p.tagline }}</h1>
@@ -23,7 +23,7 @@
     </div>
 
     <div class="order-1 md:order-2 flex items-center justify-center gap-8 md:gap-10">
-      {{ partial "enso.html" (dict "class" "w-56 sm:w-72 lg:w-[21rem] text-shu") }}
+      {{ partial "enso.html" (dict "class" "min-w-0 w-56 sm:w-72 lg:w-[21rem] text-shu") }}
       <div class="flex flex-col items-center gap-6">
         <p class="tategaki display text-3xl sm:text-4xl text-ink" lang="ja">
           浪人<span class="block mt-6 text-base text-sumi tracking-[0.5em]" style="font-family: var(--font-sans)">ろうにん</span>
