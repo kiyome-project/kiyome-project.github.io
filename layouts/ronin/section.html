@@ -23,7 +23,7 @@
     </div>
 
     <div class="order-1 md:order-2 flex items-center justify-center gap-8 md:gap-10">
-      {{ partial "enso.html" (dict "class" "min-w-0 w-56 sm:w-72 lg:w-[21rem] text-shu") }}
+      {{ partial "enso.html" (dict "class" "min-w-0 w-56 sm:w-72 lg:w-[21rem] text-seal") }}
       <div class="flex flex-col items-center gap-6">
         <p class="tategaki display text-3xl sm:text-4xl text-ink" lang="ja">
           浪人<span class="block mt-6 text-base text-sumi tracking-[0.5em]" style="font-family: var(--font-sans)">ろうにん</span>
@@ -53,7 +53,7 @@
   <div class="mt-16 grid gap-12 md:grid-cols-3 lg:pr-12">
     {{ range hugo.Data.ronin.vows }}
     <article>
-      <p class="display text-8xl leading-none text-shu" lang="ja" aria-hidden="true">{{ .kanji }}</p>
+      <p class="display text-8xl leading-none text-seal" lang="ja" aria-hidden="true">{{ .kanji }}</p>
       <h3 class="display mt-6 text-2xl text-ink">{{ .title }}</h3>
       <p class="mt-1 text-sm text-sumi"><span lang="ja-Latn" class="italic">{{ .reading }}</span>, {{ .meaning }}</p>
       <p class="mt-4 text-base-content/85">{{ .body }}</p>
@@ -103,7 +103,7 @@
     {{ range hugo.Data.ronin.path }}
     <li class="border-t border-ink pt-6 pb-12">
       {{ if .current }}
-      <svg viewBox="0 0 200 200" class="size-6 text-shu" role="img" aria-label="Current phase"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="24" stroke-dasharray="455 48" transform="rotate(-62 100 100)"/></svg>
+      <svg viewBox="0 0 200 200" class="size-6 text-seal" role="img" aria-label="Current phase"><circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="24" stroke-dasharray="455 48" transform="rotate(-62 100 100)"/></svg>
       {{ else }}
       <span class="block size-3 m-1.5 rounded-full border border-sumi" aria-hidden="true"></span>
       {{ end }}

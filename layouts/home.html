@@ -56,7 +56,7 @@
       <h3 class="display mt-1 text-3xl text-ink">{{ .name }}</h3>
       <p class="display mt-1 text-xl text-ink">{{ .tagline }}</p>
       <p class="mt-4 max-w-[30rem] text-base-content/85">{{ .summary }}</p>
-      <a class="btn btn-outline btn-sm mt-8 border-ink text-ink font-normal hover:border-shu hover:bg-shu hover:text-washi" href="{{ $page.RelPermalink }}">Visit {{ .name }}</a>
+      <a class="btn btn-outline btn-sm mt-8 border-ink text-ink font-normal hover:border-seal hover:bg-seal hover:text-seal-content" href="{{ $page.RelPermalink }}">Visit {{ .name }}</a>
     </article>
     {{ end }}
   </div>
@@ -81,17 +81,17 @@
 
   <ol class="mt-16 grid grid-cols-1 gap-x-10 md:grid-cols-3 lg:pr-12">
     <li class="border-t border-ink pt-6 pb-12">
-      <p class="display text-6xl leading-none text-shu" lang="ja" aria-hidden="true">観</p>
+      <p class="display text-6xl leading-none text-seal" lang="ja" aria-hidden="true">観</p>
       <h3 class="display mt-6 text-2xl text-ink">Observe</h3>
       <p class="mt-3 text-base-content/85">A protocol team writes down observable behaviour from the public documentation and from the release binary, run as a black box. The original source is never read.</p>
     </li>
     <li class="border-t border-ink pt-6 pb-12">
-      <p class="display text-6xl leading-none text-shu" lang="ja" aria-hidden="true">記</p>
+      <p class="display text-6xl leading-none text-seal" lang="ja" aria-hidden="true">記</p>
       <h3 class="display mt-6 text-2xl text-ink">Specify</h3>
       <p class="mt-3 text-base-content/85">What they find becomes a written specification. It is the only thing that crosses from the protocol team to the implementers.</p>
     </li>
     <li class="border-t border-ink pt-6 pb-12">
-      <p class="display text-6xl leading-none text-shu" lang="ja" aria-hidden="true">築</p>
+      <p class="display text-6xl leading-none text-seal" lang="ja" aria-hidden="true">築</p>
       <h3 class="display mt-6 text-2xl text-ink">Build</h3>
       <p class="mt-3 text-base-content/85">The implementation team builds only from those documents, and every requirement in the specification is traced to the test that proves it.</p>
     </li>

@@ -41,7 +41,7 @@
   --noise: 0;
 }
 
-/* Sumi at night: ink and paper swap roles. Shu becomes sangoshu (#ee836f), since #c73e3a reaches only 2.8:1 on ink. */
+/* Sumi at night: ink and paper swap roles. Shu becomes sangoshu (#ee836f) for links and small text, since #c73e3a reaches only 2.8:1 on ink; logos, buttons and the decorative kanji keep #c73e3a (--color-seal, primary). */
 @plugin "daisyui/theme" {
   name: "ronin-dark";
   prefersdark: true;
@@ -50,8 +50,8 @@
   --color-base-200: #333332;
   --color-base-300: #474746;
   --color-base-content: #fbfaf5;
-  --color-primary: #ee836f;
-  --color-primary-content: #2b2b2b;
+  --color-primary: #c73e3a;
+  --color-primary-content: #fbfaf5;
   --color-secondary: #fbfaf5;
   --color-secondary-content: #2b2b2b;
   --color-accent: #ee836f;
@@ -84,6 +84,9 @@
   --color-sumi: #595857;
   --color-shu: #c73e3a;
   --color-washi: #fbfaf5;
+  /* The logo red for the ensō, the marks' shu stroke, the seal, the decorative kanji and red button fills. Unlike shu it stays the same in dark mode. */
+  --color-seal: #c73e3a;
+  --color-seal-content: #fbfaf5;
 }
 
 /* The Sumi tokens follow the theme: in the dark ink is the paper and washi the ink. */
@@ -183,7 +186,7 @@
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.15;
-  color: var(--color-washi);
-  background: var(--color-shu);
+  color: var(--color-seal-content);
+  background: var(--color-seal);
   border-radius: 3px;
 }
