@@ -108,6 +108,19 @@
   font-family: var(--font-mono);
 }
 
+/* Wrap long lines on narrow screens instead of cutting them off; the hanging indent keeps wrapped text clear of the prompt (2rem wide + 2ch margin in daisyUI). */
+.mockup-code pre {
+  width: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-left: calc(2rem + 2ch);
+  text-indent: calc(-2rem - 2ch);
+}
+
+.mockup-code pre::before {
+  text-indent: 0;
+}
+
 /* ---------- The seal ---------- */
 
 .hanko {
