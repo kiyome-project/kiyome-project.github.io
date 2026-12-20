@@ -2,7 +2,7 @@
 @source "hugo_stats.json";
 
 @plugin "daisyui" {
-  themes: ronin --default;
+  themes: ronin --default, ronin-dark --prefersdark;
 }
 
 /* Sumi: ink on washi paper, one vermilion for the ensō, the seal and every action. Flat colours, no gradients. */
@@ -41,6 +41,41 @@
   --noise: 0;
 }
 
+/* Sumi at night: ink and paper swap roles. Shu becomes sangoshu (#ee836f), since #c73e3a reaches only 2.8:1 on ink. */
+@plugin "daisyui/theme" {
+  name: "ronin-dark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #2b2b2b;
+  --color-base-200: #333332;
+  --color-base-300: #474746;
+  --color-base-content: #fbfaf5;
+  --color-primary: #ee836f;
+  --color-primary-content: #2b2b2b;
+  --color-secondary: #fbfaf5;
+  --color-secondary-content: #2b2b2b;
+  --color-accent: #ee836f;
+  --color-accent-content: #2b2b2b;
+  --color-neutral: #1e1e1e;
+  --color-neutral-content: #fbfaf5;
+  --color-info: #fbfaf5;
+  --color-info-content: #2b2b2b;
+  --color-success: #fbfaf5;
+  --color-success-content: #2b2b2b;
+  --color-warning: #ee836f;
+  --color-warning-content: #2b2b2b;
+  --color-error: #ee836f;
+  --color-error-content: #2b2b2b;
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
 @theme {
   --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif;
@@ -49,6 +84,16 @@
   --color-sumi: #595857;
   --color-shu: #c73e3a;
   --color-washi: #fbfaf5;
+}
+
+/* The Sumi tokens follow the theme: in the dark ink is the paper and washi the ink. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ink: #fbfaf5;
+    --color-sumi: #afafb0;
+    --color-shu: #ee836f;
+    --color-washi: #2b2b2b;
+  }
 }
 
 @layer base {

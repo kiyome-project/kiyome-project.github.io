@@ -4,13 +4,14 @@
 {{- $desc := site.Params.description -}}
 {{- with $p }}{{ $title = printf "%s — %s" .name (strings.TrimSuffix "." (lower .tagline)) }}{{ $desc = .summary }}{{ end -}}
 <!DOCTYPE html>
-<html lang="{{ site.Language.Locale }}" data-theme="ronin">
+<html lang="{{ site.Language.Locale }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $desc }}">
-  <meta name="theme-color" content="#fbfaf5">
+  <meta name="theme-color" content="#fbfaf5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2b2b2b" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $desc }}">
   <meta property="og:type" content="website">
