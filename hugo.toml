@@ -28,10 +28,10 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
   replaces = "Consul"
   tagline = "Cloud hands for your services."
   summary = "A clean-room reimplementation of Consul: service discovery, health checking, key/value configuration and the service mesh."
-  status = "Planning"
+  status = "Phase 1: single-datacenter control plane"
   repo = "https://github.com/kiyome-project/unsu"
-  spec = ""
-  repoPublic = false
+  spec = "https://github.com/kiyome-project/unsu/tree/main/docs/spec"
+  repoPublic = true
 
 [build]
   [build.buildStats]
