@@ -14,22 +14,22 @@
     <ul class="flex items-center gap-1 text-sm text-sumi">
       {{ if $p }}
         {{ if eq $p.name "ronin" }}
-        <li class="hidden md:block"><a class="btn btn-ghost btn-sm font-normal" href="#vows">Principles</a></li>
-        <li class="hidden md:block"><a class="btn btn-ghost btn-sm font-normal" href="#path">Roadmap</a></li>
+        <li class="hidden md:block"><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="#vows">Principles</a></li>
+        <li class="hidden md:block"><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="#path">Roadmap</a></li>
         {{ else if eq $p.name "unsu" }}
-        <li class="hidden md:block"><a class="btn btn-ghost btn-sm font-normal" href="#scope">Scope</a></li>
+        <li class="hidden md:block"><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="#scope">Scope</a></li>
         {{ end }}
         {{ range site.Params.projects }}{{ if ne .name $p.name }}
-        <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="{{ (site.GetPage .name).RelPermalink }}">{{ .name }}</a></li>
+        <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="{{ (site.GetPage .name).RelPermalink }}">{{ .name }}</a></li>
         {{ end }}{{ end }}
       {{ else }}
-        <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="#projects">Projects</a></li>
-        <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="#clean-room">Clean room</a></li>
+        <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="#projects">Projects</a></li>
+        <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="#clean-room">Clean room</a></li>
         {{ range site.Params.projects }}
-        <li><a class="btn btn-ghost btn-sm font-normal" href="{{ (site.GetPage .name).RelPermalink }}">{{ .name }}</a></li>
+        <li><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="{{ (site.GetPage .name).RelPermalink }}">{{ .name }}</a></li>
         {{ end }}
       {{ end }}
-      <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal" href="{{ site.Params.org }}">GitHub</a></li>
+      <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="{{ site.Params.org }}">GitHub</a></li>
       {{ with $p }}{{ if .repoPublic }}<li><a class="btn btn-outline btn-sm font-normal border-ink text-ink hover:border-seal hover:bg-seal hover:text-seal-content" href="{{ .repo }}">Source</a></li>{{ end }}{{ end }}
     </ul>
   </nav>
