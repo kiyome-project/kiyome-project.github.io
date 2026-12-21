@@ -9,6 +9,9 @@
   "license": "Apache-2.0",
   "type": "commonjs",
   "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/shippori-mincho": "^5.3.1",
+    "@fontsource/zen-kaku-gothic-new": "^5.3.2",
     "@tailwindcss/cli": "^4.3.5",
     "daisyui": "^5.8.3",
     "tailwindcss": "^4.3.5"

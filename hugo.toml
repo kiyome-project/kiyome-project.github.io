@@ -48,6 +48,22 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
     disableWatch = true
     source = "hugo_stats.json"
     target = "assets/notwatching/hugo_stats.json"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  # Self-hosted fonts: the @fontsource CSS imported in main.css points at ./files/, next to the built CSS.
+  [[module.mounts]]
+    source = "node_modules/@fontsource/shippori-mincho/files"
+    target = "static/css/files"
+    files = ["*-500-normal.woff2", "*-700-normal.woff2"]
+  [[module.mounts]]
+    source = "node_modules/@fontsource/zen-kaku-gothic-new/files"
+    target = "static/css/files"
+    files = ["*-400-normal.woff2", "*-500-normal.woff2"]
+  [[module.mounts]]
+    source = "node_modules/@fontsource/jetbrains-mono/files"
+    target = "static/css/files"
+    files = ["*-400-normal.woff2"]
 
 [security]
   [security.exec]
