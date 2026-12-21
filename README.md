@@ -4,7 +4,7 @@ Project site for [kiyome](https://github.com/kiyome-project) and its projects, [
 Built with Hugo, Tailwind CSS 4 and daisyUI 5. Replaces `ronin-web`.
 
 ```sh
-npm install
+npm ci          # installs the Tailwind CLI and daisyUI from package-lock.json
 npm run dev     # hugo server on http://localhost:1313/web/
 npm run build   # production build into public/
 ```
