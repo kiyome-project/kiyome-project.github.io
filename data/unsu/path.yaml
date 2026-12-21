@@ -1,0 +1,19 @@
+- phase: 0
+  name: "Foundations"
+  body: "Clean-room process signed off, shared kiyome crates and dev image, quality gates live from day one, spikes ending in ADRs."
+- phase: 1
+  name: "Single-datacenter control plane"
+  current: true
+  body: "Catalog, health, key/value, sessions, transactions and prepared queries on an openraft cluster with autopilot. Blocking queries, snapshots, core DNS and the core CLI."
+- phase: 2
+  name: "Agents and mixed clusters"
+  body: "Client agent with anti-entropy and every check type, DNS on agents, watches, cloud auto-join. Go and Rust agents share one cluster."
+- phase: 3
+  name: "ACL, UI, TLS automation"
+  body: "Full ACL with roles, auth methods and login, auto-encrypt and auto-config, and the server-rendered web UI."
+- phase: 4
+  name: "Mesh and multi-datacenter"
+  body: "Connect CA, intentions, config entries, xDS for sidecars and gateways, WAN federation, cluster peering. Terraform, consul-template and consul-k8s suites green."
+- phase: 5
+  name: "Hardening and 1.0"
+  body: "Performance targets met, chaos and fuzzing campaigns, an external security audit, packaging, macOS and Windows agents."

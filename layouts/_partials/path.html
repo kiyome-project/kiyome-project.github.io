@@ -1,0 +1,22 @@
+{{/* The path to 1.0. Takes the project name: phases come from data/<name>/path.yaml, the current one is marked with the project's mark (the ronin ensō in seal). */}}
+{{ $name := . }}
+<section id="path" class="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-24">
+  <span class="tategaki display absolute right-6 top-24 hidden text-sm text-sumi lg:block" aria-hidden="true" lang="ja">道</span>
+  <h2 class="display text-4xl sm:text-5xl text-ink">The path to 1.0</h2>
+  <p class="mt-4 max-w-xl text-sumi">Six phases. Each one ends with exit criteria that CI verifies, not a date on a slide.</p>
+
+  <ol class="mt-16 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3 lg:pr-12">
+    {{ range index hugo.Data $name "path" }}
+    <li class="flex flex-col border-t border-ink pt-6 pb-12">
+      {{ if .current }}
+      {{ partial (printf "marks/%s.html" $name) (dict "class" (cond (eq $name "ronin") "size-6 text-seal" "size-6 text-ink") "label" "Current phase" "weight" 24) }}
+      {{ else }}
+      <span class="block size-3 m-1.5 rounded-full border border-sumi" aria-hidden="true"></span>
+      {{ end }}
+      <p class="mt-4 text-sm {{ if .current }}text-shu{{ else }}text-sumi{{ end }}">Phase {{ .phase }}{{ if .current }}, in progress{{ end }}</p>
+      <h3 class="display mt-1 text-2xl text-ink">{{ .name }}</h3>
+      <p class="mt-3 {{ if .current }}text-base-content/85{{ else }}text-sumi{{ end }}">{{ .body }}</p>
+    </li>
+    {{ end }}
+  </ol>
+</section>

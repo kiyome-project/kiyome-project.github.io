@@ -18,6 +18,7 @@
         <li class="hidden md:block"><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="#path">Roadmap</a></li>
         {{ else if eq $p.name "unsu" }}
         <li class="hidden md:block"><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="#scope">Scope</a></li>
+        <li class="hidden md:block"><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="#path">Roadmap</a></li>
         {{ end }}
         {{ range site.Params.projects }}{{ if ne .name $p.name }}
         <li class="hidden sm:block"><a class="btn btn-ghost btn-sm font-normal hover:bg-base-content/20" href="{{ (site.GetPage .name).RelPermalink }}">{{ .name }}</a></li>
