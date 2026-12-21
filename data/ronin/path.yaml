@@ -1,9 +1,9 @@
 - phase: 0
   name: "Foundations"
-  current: true
   body: "Clean-room process signed off, workspace, pinned Podman dev image, quality gates live from day one, spikes ending in ADRs."
 - phase: 1
   name: "Single-region control plane"
+  current: true
   body: "Jobspec, state store, openraft cluster, schedulers, the HTTP API for jobs, evals, allocs and nodes, the core CLI, snapshots."
 - phase: 2
   name: "Linux client and mixed clusters"
