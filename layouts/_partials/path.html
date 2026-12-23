@@ -1,5 +1,6 @@
-{{/* The path to 1.0. Takes the project name: phases come from data/<name>/path.yaml, the current one is marked with the project's mark (the ronin ensō in seal). */}}
+{{/* The path to 1.0. Takes the project name: phases come from data/<name>/path.yaml, the current one gets a pulsing seal dot; phases before it are done. */}}
 {{ $name := . }}
+{{ $done := true }}
 <section id="path" class="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-24">
   <span class="tategaki display absolute right-6 top-24 hidden text-sm text-sumi lg:block" aria-hidden="true" lang="ja">道</span>
   <h2 class="display text-4xl sm:text-5xl text-ink">The path to 1.0</h2>
@@ -7,13 +8,19 @@
 
   <ol class="mt-16 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3 lg:pr-12">
     {{ range index hugo.Data $name "path" }}
+    {{ if .current }}{{ $done = false }}{{ end }}
     <li class="flex flex-col border-t border-ink pt-6 pb-12">
       {{ if .current }}
-      {{ partial (printf "marks/%s.html" $name) (dict "class" (cond (eq $name "ronin") "size-6 text-seal" "size-6 text-ink") "label" "Current phase" "weight" 24) }}
+      <span class="relative block size-3 m-1.5" aria-hidden="true">
+        <span class="absolute inset-0 rounded-full bg-seal opacity-75 motion-safe:animate-ping"></span>
+        <span class="relative block size-3 rounded-full bg-seal"></span>
+      </span>
+      {{ else if $done }}
+      <span class="block size-3 m-1.5 rounded-full bg-ink" aria-hidden="true"></span>
       {{ else }}
       <span class="block size-3 m-1.5 rounded-full border border-sumi" aria-hidden="true"></span>
       {{ end }}
-      <p class="mt-4 text-sm {{ if .current }}text-shu{{ else }}text-sumi{{ end }}">Phase {{ .phase }}{{ if .current }}, in progress{{ end }}</p>
+      <p class="mt-4 text-sm {{ if .current }}text-shu{{ else }}text-sumi{{ end }}">Phase {{ .phase }}{{ if .current }}, in progress{{ else if $done }}, done{{ end }}</p>
       <h3 class="display mt-1 text-2xl text-ink">{{ .name }}</h3>
       <p class="mt-3 {{ if .current }}text-base-content/85{{ else }}text-sumi{{ end }}">{{ .body }}</p>
     </li>

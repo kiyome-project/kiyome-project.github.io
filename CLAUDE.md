@@ -28,7 +28,7 @@ npm run build     # hugo --minify into public/
 - `layouts/baseof.html` wraps three pages: `layouts/home.html` (kiyome, `/`), `layouts/ronin/section.html` (`/ronin/`) and `layouts/unsu/section.html` (`/unsu/`). Each project page is a section with `project: "<name>"` in `content/<name>/_index.md`.
 - Partials: `nav`, `footer`, `css`, `enso` (animated ronin hero), `project` (returns the current page's `[[params.projects]]` entry, or nothing on home), `marks/{kiyome,ronin,unsu}`.
 - `hugo.toml` `[[params.projects]]` drives nav, footer, project cards, favicons and page titles. Per project: `status` is the hero label, `repoPublic` toggles source/spec links and CTAs (false until that repository is public).
-- ronin content lives in `data/ronin/vows.yaml` (the three principles), not in `content/`. Both project pages render "The path to 1.0" through `_partials/path.html` from `data/<project>/path.yaml` (roadmap phases; `current: true` marks the active one, drawn with the project's mark). Take the phases from `docs/spec/11-roadmap.md` in the project repository.
+- ronin content lives in `data/ronin/vows.yaml` (the three principles), not in `content/`. Both project pages render "The path to 1.0" through `_partials/path.html` from `data/<project>/path.yaml` (roadmap phases; `current: true` marks the active one, drawn as a pulsing seal dot; phases before it show as done). Take the phases from `docs/spec/11-roadmap.md` in the project repository.
 - The site is served under `/web/`, so asset links go through `relURL`.
 - Logo sources are in `origin/`; copies used by the site are in `static/img/<project>/`.
 
@@ -39,7 +39,7 @@ npm run build     # hugo --minify into public/
 - Flat colours only: no gradients, blur, glow, grain or noise overlays. Classic Japanese colours; keep it plain.
 - The ensō logo must stay as it is. Its geometry (circle `r=80`, `stroke-dasharray="455 48"`, `rotate(-62 100 100)` in a 200×200 viewBox, from `origin/ronin-mark.svg`) is inlined in nav, footer, `_partials/marks/ronin.html` and `_partials/enso.html`; keep them in sync.
 - The kiyome mark (Sanzui) and the unsu mark (Kasumi) are three round-capped strokes, two in `currentColor`, one in shu. Geometry from `origin/kiyome-mark.svg` and `origin/unsu-mark.svg`; keep `_partials/marks/` in sync with them.
-- Motion: only the ensō brush-draw on load of the ronin page, disabled under `prefers-reduced-motion`.
+- Motion: only the ensō brush-draw on load of the ronin page and the pulsing dot of the current roadmap phase, both disabled under `prefers-reduced-motion`.
 - Contrast: on washi, `text-base-content` below about `/85` opacity fails 4.5:1. Use `text-sumi` for secondary text instead of lower opacities. Check new colours in both modes.
 - Grid columns that hold code or long words need `grid-cols-1` / `min-w-0` so they can shrink on phones.
 - Site copy is English.
